@@ -1,0 +1,314 @@
+# ============================================================
+# Jarvis V-01 — Command Patterns & Intent Definitions
+# ============================================================
+# Each intent has patterns (with {entity} placeholders) and aliases.
+# The local intent classifier matches user text against these patterns.
+
+intents:
+
+  # --- Application Control ---
+  open_application:
+    patterns:
+      - "open {app_name}"
+      - "launch {app_name}"
+      - "start {app_name}"
+      - "run {app_name}"
+      - "open up {app_name}"
+      - "fire up {app_name}"
+    tier: "safe"
+    response: "Opening {app_name}."
+
+  close_application:
+    patterns:
+      - "close {app_name}"
+      - "quit {app_name}"
+      - "exit {app_name}"
+      - "shut down {app_name}"
+      - "kill {app_name}"
+    tier: "caution"
+    response: "Closing {app_name}."
+
+  # --- Volume Control ---
+  volume_up:
+    patterns:
+      - "volume up"
+      - "increase volume"
+      - "turn up the volume"
+      - "louder"
+      - "raise volume"
+    tier: "safe"
+    response: "Volume increased."
+
+  volume_down:
+    patterns:
+      - "volume down"
+      - "decrease volume"
+      - "turn down the volume"
+      - "quieter"
+      - "lower volume"
+    tier: "safe"
+    response: "Volume decreased."
+
+  set_volume:
+    patterns:
+      - "set volume to {value}"
+      - "volume to {value}"
+      - "volume {value} percent"
+      - "volume at {value}"
+    tier: "safe"
+    response: "Volume set to {value} percent."
+
+  mute:
+    patterns:
+      - "mute"
+      - "mute volume"
+      - "silence"
+      - "shut up"
+    tier: "safe"
+    response: "Muted."
+
+  unmute:
+    patterns:
+      - "unmute"
+      - "unmute volume"
+      - "turn sound on"
+    tier: "safe"
+    response: "Unmuted."
+
+  # --- Brightness Control ---
+  brightness_up:
+    patterns:
+      - "brightness up"
+      - "increase brightness"
+      - "brighter"
+      - "turn up brightness"
+    tier: "safe"
+    response: "Brightness increased."
+
+  brightness_down:
+    patterns:
+      - "brightness down"
+      - "decrease brightness"
+      - "dimmer"
+      - "dim the screen"
+      - "turn down brightness"
+    tier: "safe"
+    response: "Brightness decreased."
+
+  set_brightness:
+    patterns:
+      - "set brightness to {value}"
+      - "brightness to {value}"
+      - "brightness {value} percent"
+    tier: "safe"
+    response: "Brightness set to {value} percent."
+
+  # --- Window Management ---
+  minimize_window:
+    patterns:
+      - "minimize"
+      - "minimize this"
+      - "minimize window"
+      - "minimize {app_name}"
+    tier: "safe"
+    response: "Minimized."
+
+  maximize_window:
+    patterns:
+      - "maximize"
+      - "maximize this"
+      - "maximize window"
+      - "maximize {app_name}"
+      - "full screen"
+    tier: "safe"
+    response: "Maximized."
+
+  switch_window:
+    patterns:
+      - "switch to {app_name}"
+      - "go to {app_name}"
+      - "show {app_name}"
+      - "focus {app_name}"
+    tier: "safe"
+    response: "Switching to {app_name}."
+
+  show_desktop:
+    patterns:
+      - "show desktop"
+      - "minimize all"
+      - "hide everything"
+    tier: "safe"
+    response: "Showing desktop."
+
+  # --- File Operations ---
+  open_file:
+    patterns:
+      - "open file {file_name}"
+      - "open {file_name} file"
+      - "open my {file_name}"
+    tier: "safe"
+    response: "Opening {file_name}."
+
+  search_file:
+    patterns:
+      - "find {file_name}"
+      - "search for {file_name}"
+      - "look for {file_name}"
+      - "where is {file_name}"
+      - "find file {file_name}"
+    tier: "safe"
+    response: "Searching for {file_name}."
+
+  # --- System Info ---
+  system_status:
+    patterns:
+      - "system status"
+      - "how's the system"
+      - "system info"
+      - "computer status"
+    tier: "safe"
+    response: null  # Dynamic response
+
+  battery_status:
+    patterns:
+      - "battery status"
+      - "how much battery"
+      - "battery level"
+      - "battery percentage"
+      - "how's my battery"
+      - "check battery"
+    tier: "safe"
+    response: null
+
+  time_query:
+    patterns:
+      - "what time is it"
+      - "what's the time"
+      - "tell me the time"
+      - "current time"
+      - "time please"
+    tier: "safe"
+    response: null
+
+  date_query:
+    patterns:
+      - "what's the date"
+      - "what date is it"
+      - "today's date"
+      - "what day is it"
+    tier: "safe"
+    response: null
+
+  # --- Process Management ---
+  list_processes:
+    patterns:
+      - "list processes"
+      - "what's running"
+      - "show running apps"
+      - "what apps are open"
+      - "running processes"
+      - "active applications"
+    tier: "safe"
+    response: null
+
+  kill_process:
+    patterns:
+      - "kill {app_name}"
+      - "force close {app_name}"
+      - "end task {app_name}"
+      - "stop {app_name}"
+    tier: "caution"
+    response: "Killing {app_name}."
+
+  # --- Screenshot ---
+  screenshot:
+    patterns:
+      - "take a screenshot"
+      - "screenshot"
+      - "capture screen"
+      - "screen capture"
+      - "take screenshot"
+    tier: "safe"
+    response: "Screenshot taken."
+
+  # --- Power Management ---
+  lock_screen:
+    patterns:
+      - "lock screen"
+      - "lock the screen"
+      - "lock computer"
+      - "lock my computer"
+      - "lock"
+    tier: "caution"
+    response: "Locking screen."
+
+  shutdown:
+    patterns:
+      - "shut down"
+      - "shutdown"
+      - "power off"
+      - "turn off computer"
+    tier: "dangerous"
+    response: "Are you sure you want to shut down?"
+
+  restart:
+    patterns:
+      - "restart"
+      - "reboot"
+      - "restart computer"
+    tier: "dangerous"
+    response: "Are you sure you want to restart?"
+
+  sleep_mode:
+    patterns:
+      - "sleep"
+      - "go to sleep"
+      - "sleep mode"
+    tier: "dangerous"
+    response: "Putting computer to sleep."
+
+  # --- Web Search ---
+  web_search:
+    patterns:
+      - "search for {query}"
+      - "search {query}"
+      - "google {query}"
+      - "look up {query}"
+      - "search the web for {query}"
+    tier: "safe"
+    response: "Searching for {query}."
+
+  # --- Jarvis Self ---
+  jarvis_status:
+    patterns:
+      - "how are you"
+      - "how are you doing"
+      - "status"
+      - "are you there"
+      - "you there"
+      - "hello"
+      - "hi"
+      - "hey"
+    tier: "safe"
+    response: "I'm here and ready to help."
+
+  jarvis_stop:
+    patterns:
+      - "stop"
+      - "cancel"
+      - "never mind"
+      - "forget it"
+      - "stop listening"
+    tier: "safe"
+    response: "Cancelled."
+
+  jarvis_performance:
+    patterns:
+      - "how's your performance"
+      - "performance status"
+      - "how much ram are you using"
+      - "memory usage"
+      - "cpu usage"
+      - "your status"
+    tier: "safe"
+    response: null

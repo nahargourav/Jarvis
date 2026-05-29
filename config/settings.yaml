@@ -1,0 +1,88 @@
+# ============================================================
+# Jarvis V-01 — Configuration
+# ============================================================
+
+jarvis:
+  name: "Jarvis"
+  version: "0.1.0"
+  language: "en"
+
+# --- Wake Word Detection ---
+wake_word:
+  engine: "openwakeword"
+  model_names:
+    - "hey_jarvis"
+  sensitivity: 0.4
+  cooldown_seconds: 2.0
+  sample_rate: 16000
+  frame_length: 1280           # 80ms at 16kHz
+
+# --- Audio Capture ---
+audio:
+  sample_rate: 16000
+  channels: 1
+  chunk_size: 480               # 30ms at 16kHz (required by webrtcvad)
+  vad_aggressiveness: 2         # 0-3, higher = more aggressive
+  silence_threshold_seconds: 1.5
+  max_recording_seconds: 15
+  input_device: 1              # Device [1] Headset Microphone (Realtek)
+  output_device: null
+
+# --- Speech-to-Text ---
+stt:
+  primary_engine: "whisper_local"
+  whisper:
+    model_size: "base"
+    device: "auto"              # auto, cpu, cuda
+    compute_type: "int8"
+    language: "en"
+    beam_size: 1
+    auto_unload_seconds: 60
+    confidence_threshold: 0.6
+
+# --- NLU / Intent Classification ---
+nlu:
+  local_confidence_threshold: 0.6
+
+# --- Text-to-Speech ---
+tts:
+  primary_engine: "edge_tts"
+  edge_tts:
+    voice: "en-US-ChristopherNeural"
+    rate: "+10%"
+    volume: "+0%"
+    pitch: "+0Hz"
+
+# --- Context ---
+context:
+  hot_cache:
+    max_exchanges: 5
+    ref_decay_seconds: 300
+    system_refresh_seconds: 5
+
+# --- Resource Management ---
+resources:
+  max_ram_mb: 400
+  min_system_free_ram_mb: 500
+  process_priority: "below_normal"
+  auto_unload_seconds: 60
+
+# --- Performance Tracking ---
+performance:
+  enabled: true
+  sample_interval_seconds: 2
+  command_instrumentation: true
+
+# --- Safety ---
+safety:
+  confirm_caution_actions: true
+  confirm_dangerous_actions: true
+  confirmation_timeout_seconds: 10
+  panic_phrase: "stop everything"
+  max_commands_per_minute: 15
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  file: "data/logs/jarvis.log"
+  max_file_size_mb: 10

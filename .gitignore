@@ -1,0 +1,39 @@
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Secrets
+config/.env
+.env
+
+# Models (downloaded, large)
+models/whisper/
+models/wake_word/*.onnx
+models/wake_word/*.tflite
+
+# Data
+data/jarvis.db
+data/logs/*.log
+data/logs/*.json
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Design docs (keep tracked but mention)
+# 01_FEASIBILITY_ANALYSIS.md
+# 02_SYSTEM_DESIGN.md
